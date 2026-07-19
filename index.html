@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東京・橫濱 6天5夜家庭旅程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2541;
+    --ink-soft:#3a4570;
+    --paper:#faf6ee;
+    --paper-card:#ffffff;
+    --line:#1c2541;
+    --shu:#c0392b;
+    --shu-soft:#e8d8d2;
+    --gold:#c79a3e;
+    --hairline:#dcd5c4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans TC',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{font-family:'Shippori Mincho',serif;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:56px 24px 40px;
+    text-align:center;
+    position:relative;
+    border-bottom:1px solid var(--hairline);
+  }
+  .hero .eyebrow{
+    font-size:12px;
+    letter-spacing:.22em;
+    color:var(--shu);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:34px;
+    font-weight:700;
+    margin:0 0 10px;
+    line-height:1.4;
+    color:var(--ink);
+  }
+  .hero .dates{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .hero .stats{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    margin-top:18px;
+  }
+  .hero .stat b{
+    display:block;
+    font-family:'Shippori Mincho',serif;
+    font-size:26px;
+    color:var(--shu);
+  }
+  .hero .stat span{
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.05em;
+  }
+
+  /* ---------- STICKY NAV ---------- */
+  .daynav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(250,246,238,.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--hairline);
+    display:flex;
+    overflow-x:auto;
+    padding:10px 14px;
+    gap:8px;
+    scrollbar-width:none;
+  }
+  .daynav::-webkit-scrollbar{display:none;}
+  .daynav a{
+    flex:0 0 auto;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink-soft);
+    background:var(--paper-card);
+    border:1px solid var(--hairline);
+    padding:7px 14px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .daynav a.d1{border-color:var(--shu);color:var(--shu);}
+
+  /* ---------- TRACK / TIMELINE ---------- */
+  main{max-width:720px;margin:0 auto;padding:36px 18px 80px;position:relative;}
+  .track{
+    position:relative;
+    padding-left:28px;
+  }
+  .track::before{
+    content:"";
+    position:absolute;
+    left:7px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:repeating-linear-gradient(to bottom, var(--ink) 0 6px, transparent 6px 11px);
+  }
+
+  .day{
+    position:relative;
+    margin-bottom:44px;
+    scroll-margin-top:70px;
+  }
+  .day::before{ /* station dot */
+    content:"";
+    position:absolute;
+    left:-28px;
+    top:4px;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:var(--paper);
+    border:3px solid var(--ink);
+  }
+  .day.move::before{
+    background:var(--shu);
+    border-color:var(--shu);
+  }
+
+  .day-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:4px;
+  }
+  .day-num{
+    font-family:'Shippori Mincho',serif;
+    font-size:13px;
+    color:var(--shu);
+    font-weight:700;
+    letter-spacing:.1em;
+  }
+  .day-date{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .day h2{
+    font-size:21px;
+    margin:4px 0 14px;
+    line-height:1.5;
+    font-weight:700;
+  }
+
+  .card{
+    background:var(--paper-card);
+    border:1px solid var(--hairline);
+    border-radius:14px;
+    padding:18px 18px 6px;
+    box-shadow:0 1px 2px rgba(28,37,65,.04);
+  }
+  .row{
+    display:flex;
+    gap:14px;
+    padding:12px 0;
+    border-bottom:1px solid var(--hairline);
+  }
+  .row:last-child{border-bottom:none;}
+  .row .time{
+    flex:0 0 78px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    padding-top:1px;
+  }
+  .row .body{flex:1;font-size:14.5px;line-height:1.65;}
+  .row .body b{color:var(--ink);}
+
+  .tag{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:700;
+    padding:2px 8px;
+    border-radius:10px;
+    margin-right:6px;
+    letter-spacing:.02em;
+    vertical-align:middle;
+  }
+  .tag.food{background:#f3e6cf;color:#8a6315;}
+  .tag.move{background:#e3e6f0;color:var(--ink);}
+  .tag.see{background:var(--shu-soft);color:var(--shu);}
+  .tag.stay{background:#dfe9e2;color:#2f6b46;}
+
+  .alert{
+    margin:14px 0;
+    padding:13px 15px;
+    background:#fbeceb;
+    border-left:3px solid var(--shu);
+    border-radius:0 8px 8px 0;
+    font-size:13.5px;
+    line-height:1.6;
+  }
+  .alert b{color:var(--shu);}
+  .note{
+    margin:14px 0;
+    padding:13px 15px;
+    background:#f1f3ea;
+    border-left:3px solid #6b8a5a;
+    border-radius:0 8px 8px 0;
+    font-size:13.5px;
+    line-height:1.6;
+  }
+  .note b{color:#4d6b3f;}
+
+  .stay-box{
+    margin-top:16px;
+    padding:14px 16px;
+    background:#fdf8ee;
+    border:1px dashed var(--gold);
+    border-radius:10px;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+  .stay-box .h{
+    font-weight:700;
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:.05em;
+    margin-bottom:4px;
+  }
+
+  .divider-station{
+    margin:0 0 36px;
+    padding:14px 16px;
+    background:var(--ink);
+    color:#fff;
+    border-radius:12px;
+    font-size:13.5px;
+    line-height:1.7;
+    position:relative;
+  }
+  .divider-station b{color:#f0c14b;}
+
+  /* ---------- TIPS ---------- */
+  .tips{
+    margin-top:50px;
+    background:var(--ink);
+    color:#f4f1e8;
+    border-radius:16px;
+    padding:28px 24px;
+  }
+  .tips h3{
+    font-size:19px;
+    margin:0 0 16px;
+    color:#f0c14b;
+  }
+  .tips ol{margin:0;padding-left:20px;}
+  .tips li{margin-bottom:10px;font-size:14px;line-height:1.65;}
+  .tips li b{color:#fff;}
+
+  .closing{
+    text-align:center;
+    margin-top:40px;
+    font-family:'Shippori Mincho',serif;
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.8;
+  }
+
+  @media (max-width:480px){
+    .hero h1{font-size:27px;}
+    .hero .stats{gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">FAMILY TRIP ITINERARY</div>
+  <h1>東京・橫濱<br>6天5夜家庭旅程</h1>
+  <div class="dates">2026年7月26日（日）— 7月31日（五）｜全員 55 歲以下</div>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>天行程</span></div>
+    <div class="stat"><b>2</b><span>住宿城市</span></div>
+    <div class="stat"><b>5</b><span>趟主要轉乘</span></div>
+  </div>
+</div>
+
+<nav class="daynav">
+  <a class="d1" href="#day1">Day1 抵達淺草</a>
+  <a href="#day2">Day2 晴空塔</a>
+  <a href="#day3">Day3 築地銀座</a>
+  <a href="#day4">Day4 橫濱</a>
+  <a href="#day5">Day5 江之島</a>
+  <a href="#day6">Day6 返程</a>
+</nav>
+
+<main>
+<div class="track">
+
+  <!-- DAY 1 -->
+  <div class="day move" id="day1">
+    <div class="day-head"><span class="day-num">STATION 01</span><span class="day-date">7/26（日）</span></div>
+    <h2>抵達東京 → 淺草入住 → 晚餐休息</h2>
+
+    <div class="alert"><b>時間已修正：</b>CI108 桃園T2 14:35起飛、成田T2 19:00抵達（表訂）。落地後入境＋提行李預計20:00左右完成，抵達飯店約21:30，第一天不跑行程。</div>
+
+    <div class="card">
+      <div class="row"><div class="time">14:35</div><div class="body"><span class="tag move">移動</span>CI108 桃園機場T2起飛</div></div>
+      <div class="row"><div class="time">19:00</div><div class="body"><span class="tag move">移動</span>成田機場T2落地</div></div>
+      <div class="row"><div class="time">19:00<br>-19:30</div><div class="body">入境審查＋提行李（暑假旺季排隊較久，預留彈性）</div></div>
+      <div class="row"><div class="time">19:30</div><div class="body"><span class="tag move">移動</span>京成電鐵 Access特急（淺草方向），車程約 51-60 分鐘</div></div>
+      <div class="row"><div class="time">21:00<br>-21:30</div><div class="body">抵達淺草站，<b>步行至飯店</b>（沿浅草通り直走約790公尺，路平無高低差，約10-12分鐘，會經過仏壇通り佛具老店街，不需轉乘或上下樓梯）</div></div>
+      <div class="row"><div class="time">21:00<br>-21:30</div><div class="body"><span class="tag stay">入住</span>飯店 check-in</div></div>
+      <div class="row"><div class="time">22:00起</div><div class="body"><span class="tag food">晚餐</span><b>方案A：鳥貴族 淺草六區店</b>（營業至翌日4:00，免訂位，單品均一390日幣）<br><b>方案B：一蘭 淺草六區店</b>（營業8:30-23:30，單人隔間座位，與方案A同一帶）<br><b>方案C：YAYOI彌生軒</b>（日式定食，魚、肉均衡，適合想吃清淡的第一晚）<br><b>方案D：松屋</b>（24小時，牛丼快速解決，最省時最省錢）</div></div>
+      <div class="row"><div class="time">飯後</div><div class="body">回飯店休息，明天再開始跑行程</div></div>
+    </div>
+
+    <div class="note"><b>落地當晚提醒：</b>第一件事先在京成售票機買好 Suica/Pasmo 交通卡，全程都會用到。一蘭拉麵在淺草另有一家「淺草店」（東武站旁B1F，10:00-23:00），但離鳥貴族較遠、閉店也較早，若臨時想換成一蘭，建議選「淺草六區店」這家容錯空間較大。</div>
+
+    <div class="stay-box">
+      <div class="h">住宿 · 淺草（連住3晚）</div>
+      <b>變なホテルプレミア東京 浅草田原町</b>（Henn na Hotel Premier）<br>
+      銀座線田原町站2號出口步行3分／都營大江戶線藏前站步行5分，淺草寺、雷門步行可達<br>
+      光雕投影機器人/恐龍/忍者辦理入住退房，小孩會很興奮<br>
+      早餐 6:30-10:00（L.O. 9:30）和洋印度自助式｜5歲以下可同床，6歲以上需另計人數<br>
+      <i>訂房時請確認房型與含稅價格，日本住宿稅另計</i>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day" id="day2">
+    <div class="day-head"><span class="day-num">STATION 02</span><span class="day-date">7/27（一）</span></div>
+    <h2>築地早市 → 晴空塔 → 合羽橋道具街 → 淺草寺夜景</h2>
+    <div class="card">
+      <div class="row"><div class="time">07:00<br>-09:00</div><div class="body"><span class="tag food">早餐</span>築地場外市場（飯店步行→田原町站，銀座線直達東銀座站，步行7分）— 海鮮丼、現剖生蠔、玉子燒，9點前到人潮最少、食材最新鮮。<b>注意：多數店家15:00前打烊，週日部分公休</b></div></div>
+      <div class="row"><div class="time">10:00<br>-13:00</div><div class="body"><span class="tag see">逛街</span>二選一：<br><b>方案A：晴空塔Solamachi商城</b>（淺草→東武晴空塔線1站，寶可夢中心、吉卜力專賣店，午餐在商城內自由解決）<br><b>方案B：浅草文化観光センター 展望テラス</b>（雷門正對面，步行即達，8樓免費展望台可俯瞰雷門・仲見世・淺草寺全景＋晴空塔，免費入場，8:00-22:00，無需排隊，拍完直接走去築地方向）</div></div>
+      <div class="row"><div class="time">14:00<br>-16:00</div><div class="body"><span class="tag see">購物</span><b>合羽橋道具街</b>（晴空塔→東武晴空塔線→淺草站，步行或銀座線1站回田原町，步行4分即達）— 南北約800公尺、約170間廚具刀具食器店，包丁、鑄鐵鍋、食品樣本紀念品，大部分店家有小賣</div></div>
+      <div class="row"><div class="time">16:00<br>-16:30</div><div class="body"><span class="tag food">下午茶</span><b>壽々喜園 淺草本店</b>（合羽橋步行可達，淺草站步行8分）— 創業1848年老舖，世界最濃抹茶冰淇淋，濃度分7級。No.7最濃660日幣、No.4甜苦平衡450日幣。<b>營業11:00-17:00，注意不要超時</b></div></div>
+      <div class="row"><div class="time">16:30<br>-17:30</div><div class="body"><span class="tag stay">休息</span>回飯店放戰利品、稍作休息（田原町站步行3分到飯店）</div></div>
+      <div class="row"><div class="time">傍晚<br>-晚上</div><div class="body"><span class="tag see">景點</span>淺草寺夜景（步行約10分）— 人潮較少，雷門夜燈打亮，拍照效果最好</div></div>
+      <div class="row"><div class="time">晚餐前後</div><div class="body"><span class="tag see">購物</span>上野御徒町採購參考（步行5分鐘範圍內，視時間自由安排）<br><b>① 大國藥妝</b>：眼藥水、面膜、保養品、醫藥品，24小時<br><b>② 多慶屋 御徒町本店</b>：6層樓綜合賣場，食品、藥品、化妝品、家電一棟搞定，有中文店員免稅，至翌日1:00<br><b>③ 二木の菓子</b>：7000種以上零食批發，伴手禮首選，10:00-19:30</div></div>
+      <div class="row"><div class="time">晚餐</div><div class="body"><span class="tag food">晚餐</span><b>とんかつ山家 上野店</b>（平價炸豬排，11:00-15:00／17:00-21:00，定食750-1,700日幣，旺季容易排隊建議提早到）</div></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day" id="day3">
+    <div class="day-head"><span class="day-num">STATION 03</span><span class="day-date">7/28（二）</span></div>
+    <h2>牛スター燒肉午餐 → 藥妝採購 → 飯店放東西 → 東京鐵塔夜景</h2>
+    <div class="card">
+      <div class="row"><div class="time">11:30<br>-14:00</div><div class="body"><span class="tag food">午餐</span><b>牛スター 上野店</b>（上野駅不忍改札3號出口步行約3分）— 岩手牛午間套餐，全席無煙烤爐，11:30-15:00（L.O.14:30），年中無休。旺季建議事先電話訂位：03-3834-2215</div></div>
+      <div class="row"><div class="time">14:00<br>-16:00</div><div class="body"><span class="tag see">購物</span>上野御徒町藥妝採購（視時間自由安排）<br><b>大國藥妝</b>：眼藥水、面膜、保養品、醫藥品，24小時<br><b>多慶屋 御徒町本店</b>：6層樓綜合賣場，食品、藥品、化妝品、家電，有中文店員免稅，至翌日1:00</div></div>
+      <div class="row"><div class="time">16:00<br>-17:00</div><div class="body"><span class="tag stay">休息</span>回飯店放戰利品、稍作休息（銀座線上野→田原町，1站約3分）</div></div>
+      <div class="row"><div class="time">17:30後</div><div class="body"><span class="tag see">景點</span><b>東京鐵塔</b>（田原町→銀座線→銀座站，轉日比谷線→神谷町站，步行約7分）— 傍晚抵達可先拍黃昏，入夜後鐵塔燈光全開，可在芝公園草地或正下方仰拍全景，或直接登塔俯瞰夜景</div></div>
+    </div>
+    <div class="note"><b>東京鐵塔提醒：</b>Main Deck（150m）入場費1,200日幣，Top Deck（250m）2,800日幣，建議傍晚抵達拍日落再等入夜，一次看到兩種燈光效果最值得。</div>
+  </div>
+
+  <div class="divider-station">🚃 <b>移動日</b> — 淺草 3 晚結束，今天轉往橫濱住宿 2 晚</div>
+
+  <!-- DAY 4 -->
+  <div class="day move" id="day4">
+    <div class="day-head"><span class="day-num">STATION 04</span><span class="day-date">7/29（三）</span></div>
+    <h2>淺草退房 → 橫濱港灣遊 → 海鮮晚餐</h2>
+
+    <div class="alert"><b>交通注意：</b>都營淺草線與京急本線直通運轉<u>不是每班車都到橫濱</u>，部分車只到羽田機場就終止。出發前務必用 Google Maps 或 Yahoo乗換案內 查好「直達橫濱」的正確班次，車程約50分。</div>
+
+    <div class="card">
+      <div class="row"><div class="time">上午</div><div class="body"><span class="tag stay">退房</span>淺草飯店退房，先確認行李寄放方式（多數飯店15:00才能check-in）</div></div>
+      <div class="row"><div class="time">下午</div><div class="body"><span class="tag see">景點</span>紅磚倉庫、港未來21商場、YOKOHAMA AIR CABIN看夜景</div></div>
+      <div class="row"><div class="time">晚餐</div><div class="body"><span class="tag food">晚餐</span>方案A：磯丸水產等海鮮居酒屋／方案B：根室花丸等迴轉壽司</div></div>
+    </div>
+
+    <div class="stay-box">
+      <div class="h">住宿 · 橫濱（連住2晚）</div>
+      <b>橫濱新大谷尊貴酒店</b>（New Otani Inn Yokohama Premium）<br>
+      JR櫻木町站步行3分，與商場共構、空中連廊直通地標廣場・港未來・紅磚倉庫<br>
+      房型分海景房（摩天輪・港灣夜景）／城景房（晴天可看富士山），訂房時務必指定房型，避免低樓層擋視野<br>
+      入住15:00、退房11:00前，提供入住前及退房後行李寄放（剛好解決Day4中午行李問題）<br>
+      <i>Day5前往鎌倉需經橫濱站轉乘JR橫須賀線/東海道線，比直接從橫濱站出發多一次轉乘</i>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day" id="day5">
+    <div class="day-head"><span class="day-num">STATION 05</span><span class="day-date">7/30（四）</span></div>
+    <h2>購物採買 → 江之島看夕陽 → 橫濱晚餐</h2>
+    <div class="card">
+      <div class="row"><div class="time">上午<br>-13:30</div><div class="body"><span class="tag see">購物</span>橫濱站周邊採購（視時間自由安排）<br><b>Uniqlo / GU</b>：橫濱站周邊均有分店<br><b>ABC MART</b>：球鞋、運動鞋<br><b>無印良品</b>：生活雜貨、文具、食品</div></div>
+      <div class="row"><div class="time">14:00<br>-19:00</div><div class="body"><span class="tag see">景點</span><b>江之島</b>（橫濱站→JR東海道線→藤沢站，轉江之電→江之島站，約45分）— 沿參道散步、登江之島燈台、湘南海岸夕陽，預計19:00前離開趕回橫濱吃晚餐</div></div>
+      <div class="row"><div class="time">20:00<br>-21:00</div><div class="body"><span class="tag food">晚餐</span>三選一，視當天狀況決定：<br><b>方案A：味の牛たん喜助 横浜ランドマーク店</b>（桜木町駅步行5分，炭火烤牛舌，11:00-22:00 L.O.21:30，全席禁煙，有英文菜單）<br><b>方案B：根室花まる ISETAN YOKOHAMA店</b>（橫濱站直結，立食壽司，北海道產地直送，10:00-23:00 L.O.22:30）<br><b>方案C：活美登利 横浜スカイビル店</b>（橫濱站直結，迴轉壽司，2,000-3,000日幣/人，無休）</div></div>
+    </div>
+    <div class="note"><b>江之島提醒：</b>從橫濱站出發到江之島約45分，建議14:00前出發確保有充足遊覽時間，19:00前離開才能趕回橫濱吃晚餐不太趕。</div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day move" id="day6">
+    <div class="day-head"><span class="day-num">STATION 06</span><span class="day-date">7/31（五）</span></div>
+    <h2>橫濱悠閒半日 → 成田機場T2 → 返台（CI105）</h2>
+
+    <div class="alert"><b>班機資訊：</b>CI105 成田T2航廈 17:55起飛、桃園20:35抵達（表訂），12:30從橫濱出發、車程近2小時，14:30前可抵達機場，充裕辦理登機。</div>
+
+    <div class="card">
+      <div class="row"><div class="time">11:00前</div><div class="body">飯店退房，行李可寄放飯店待出發前取回</div></div>
+      <div class="row"><div class="time">11:00<br>-12:00</div><div class="body"><span class="tag food">咖啡休憩</span>退房後悠閒喝咖啡，三個選擇：<br><b>方案A：GODIVA Café Minatomirai</b>（みなとみらい駅直結，港灣景觀，巧克力飲品＋甜點，最後一程的儀式感）<br><b>方案B：R Baker みなとみらい店</b>（新高島站步行5分，麵包咖啡，落地窗採光好、座位寬敞）<br><b>方案C：飯店大廳Lounge</b>（新大谷飯店退房後可繼續坐大廳，行李就在旁邊最省事）</div></div>
+      <div class="row"><div class="time">12:30</div><div class="body"><span class="tag move">移動</span>從橫濱出發（JR成田特快N'EX或YCAT利木津巴士，車程近2小時）</div></div>
+      <div class="row"><div class="time">15:30前</div><div class="body">抵達成田機場T2航廈，辦理登機手續</div></div>
+      <div class="row"><div class="time">17:55</div><div class="body"><span class="tag move">移動</span>CI105 班機起飛</div></div>
+      <div class="row"><div class="time">20:35</div><div class="body">抵達桃園機場（表訂時間）</div></div>
+    </div>
+
+    <div class="alert"><b>提醒：</b>CI105是熱門的晚回班次，旅客多、辦理登機手續排隊人潮較大，建議15:30前抵達機場，另外確認是T2航廈（第二航廈），不要走錯。</div>
+    <div class="note"><b>N'EX班次提醒：</b>班次不是每10分鐘一班，出發前務必先查好確切時刻表，倒推抓出發時間。</div>
+  </div>
+
+</div>
+</main>
+
+<main style="padding-top:0;">
+  <div class="tips">
+    <h3>🧳 全程提醒事項</h3>
+    <ol>
+      <li><b>抗暑裝備</b>：7月底東京體感常超35°C，每人帶手持風扇、防曬乳、涼感濕紙巾，隨時補水。</li>
+      <li><b>彈性緩衝</b>：6天行程都排滿，建議Day2或Day3中找1小時左右彈性時間，避免全家中暑或疲憊。</li>
+      <li><b>雨天備案</b>：7月底偶有午後雷陣雨，戶外行程建議備一把輕便雨具。</li>
+      <li><b>網路</b>：建議租借eSIM或可攜式WiFi，方便分組行動時聯絡。</li>
+      <li><b>交通卡</b>：落地後第一件事買好 Suica/Pasmo。</li>
+      <li><b>住宿稅</b>：東京每晚房價1萬日幣以上，每人加收100-200日幣，退房時前台另收，不含在房價內。</li>
+    </ol>
+  </div>
+
+  <div class="closing">兩大生魚片主秀：Day 3 築地市場（早）＋ Day 4 橫濱海鮮大餐（晚）<br>全家對日本海鮮的渴望這趟一次滿足</div>
+</main>
+
+</body>
+</html>
